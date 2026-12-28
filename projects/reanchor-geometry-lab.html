@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReAnchor 几何实验室 · 从一个像素到两条射线</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#182f37;font:16px/1.75 system-ui,"Noto Sans CJK SC",sans-serif;--blue:#1759b3;--teal:#007868;--pink:#af3459;--gold:#965500}
+main,header>div{max-width:1110px;margin:auto;padding:0 26px}
+header{background:#122e38;color:#f8f7ee;padding:34px 0 31px;border-top:5px solid #77d7b6}
+small,.tag,.mono,output{font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;letter-spacing:.17em;color:#93e8ce;font-weight:700}
+h1{font-size:clamp(26px,4.3vw,41px);line-height:1.3;margin:10px 0 12px}
+h2{font-size:clamp(21px,3vw,27px);line-height:1.5;margin:0 0 9px}
+header p{color:#c4d9dd;margin:0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+nav a{color:#e5fffb;text-decoration:none;border:1px solid #4e727a;padding:4px 14px;border-radius:20px;font-size:14px}
+nav a:hover{background:#2b535a}
+section{background:#fff;border:1px solid #d8e2de;border-radius:18px;padding:clamp(17px,3vw,30px);margin:23px 0;scroll-margin-top:15px}
+i{font:700 16px/1.5 monospace;color:var(--teal);margin-right:15px}
+p{margin:0 0 13px}strong{color:var(--teal)}
+.split{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(298px,1fr);gap:25px;align-items:center;margin-top:18px}
+figure{background:#f4f7f8;padding:12px 16px;border-radius:13px;margin:0;min-width:0}
+figcaption,.hint,footer{font-size:14px;color:#506973}
+figcaption{margin-top:6px}
+canvas{width:100%;height:auto;display:block;image-rendering:pixelated;border-radius:5px}
+.row{display:flex;justify-content:space-between;gap:6px;align-items:center;font-weight:600;font-size:14px;margin:4px 0 6px;flex-wrap:wrap}
+label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-weight:600}
+output{color:var(--blue);font-size:16px}
+input{accent-color:var(--teal);width:100%;cursor:pointer;margin:9px 0 15px}
+button{cursor:pointer;border-radius:7px;border:1px solid #bbd2cc;font-size:14px;padding:6px 12px;margin:0 7px 8px 0;color:#154e45;background:white}
+button:hover{background:#dcf2ec}
+.result{background:#eaf6f0;border-radius:10px;padding:13px 15px;margin:10px 0 12px}
+.result b{font-size:23px;line-height:1.5;display:block;color:#065d52}
+.mono{font-size:14px;overflow-wrap:anywhere}
+svg{display:block;width:100%;height:auto}
+svg text{font:600 15px system-ui,"Noto Sans CJK SC",sans-serif}
+.pink{color:var(--pink)}.blue{color:var(--blue)}
+.foot{border-top:1px solid #dfe7e7;padding-top:15px;margin:17px 0 0}
+footer{padding:0 7px 32px}footer p{margin:4px 0}a{color:var(--blue)}
+@media(max-width:820px){.split{grid-template-columns:1fr;gap:15px}main,header>div{padding:0 13px}section{margin:14px 0}figure{padding:10px}nav a{padding:4px 9px}.row{font-size:13px}}
+@media print{section{break-inside:avoid}nav,button{display:none}body{background:white}*{print-color-adjust:exact}}
+</style>
+<header><div><div class="tag">REANCHOR  /  GEOMETRY LAB</div>
+<h1>一个像素，能告诉机器人什么？</h1>
+<p>以同一处物体细节为例，先看头部如何定位，再看腕部如何匹配，最后看两台相机如何对齐。</p>
+<nav><a href="#warp">01　头部重投影</a><a href="#ray">02　腕部射线</a><a href="#hand">03　手眼标定</a></nav>
+</div></header>
+<main>
+<section id="warp"><h2><i>01</i>有深度的像素，能投到标准图的哪里？</h2>
+<p>固定当前图的中心像素 uₖ = 480。两台虚拟相机朝向相同，焦距 f = 500 px。当前相机 Hₖ 位于标准相机 H₀ 右侧时，横向偏移 b 为正。下图只截取画面中间 384 列。</p>
+<div class="split"><figure>
+<div class="row"><span>当前头图 Vₖ</span><span class="blue">白色准星是目标点</span></div>
+<canvas id="src" width="384" height="78" aria-label="当前视角下的前景和背景"></canvas>
+<div class="row"><span>投到 V₀ 的 Warp</span><span class="pink" id="missing"></span></div>
+<canvas id="dst" width="384" height="78" aria-label="带深度测试的重投影和未覆盖区"></canvas>
+<div class="row"><span>标准视角示意图</span><span>仅用于对照</span></div>
+<canvas id="ref" width="384" height="78" aria-label="直接从标准视角看到的场景"></canvas>
+<figcaption>浅灰竖线标记图像中心。近处蓝色物体和 2.5 m 远的背景移动量不同。粉色斜纹表示没有当前像素能填入的区域。</figcaption>
+</figure><div>
+<label for="base">相机右移 b <output id="baseV"></output></label>
+<input id="base" type="range" min="-10" max="10" value="5" step="1">
+<label for="depth">前景光轴深度 Z <output id="depthV"></output></label>
+<input id="depth" type="range" min="50" max="200" value="100" step="5">
+<div><button data-set="base,5,depth,100">默认例子</button><button data-set="depth,50">深度减半</button><button data-set="base,0">视角重合</button></div>
+<div class="result" aria-live="polite"><div class="mono">u₀ = 480 + 500 × b / Z</div><b id="pixel"></b><span id="shift"></span></div>
+<div class="hint">b 和 Z 代入公式时都用米。移动 b，注意空洞换边。把 Z 减半，像素偏移会翻倍。这里使用平行光轴、无畸变和纯横移，前景的三维宽度固定为 18 cm。</div>
+</div></div>
+<p class="foot"><strong>重投影的限制</strong>　若多个点落到同一像素，就保留离标准相机最近的点。当前相机从未拍到的壁面细节，单靠换坐标无法恢复。第三行由已知的模拟场景单独绘制。</p>
+</section>
+<section id="ray"><h2><i>02</i>没有腕部深度，如何判断两处图像可能对应？</h2>
+<p>固定用第一节的默认例子。物体点 P 在 H₀ 下的坐标为 (0.05, 0, 1) m。蓝线来自标准头图，绿线来自腕图。先让腕部相机沿视线移动，再让它向下偏移。</p>
+<div class="split"><figure>
+<svg id="rays" viewBox="0 0 530 345" role="img" aria-label="标准头部射线与手腕射线的三维斜投影"></svg>
+<figcaption>斜投影视图，Y 轴沿相机向下方向。粉色虚线是两条射线在三维空间的间距。二维画面里线条相交，也可能只是投影重合。</figcaption>
+</figure><div>
+<label for="slide">沿腕部视线移动 <output id="slideV"></output></label>
+<input id="slide" type="range" min="-15" max="15" step="1" value="0">
+<label for="drop">沿 +Y 向下偏移 <output id="dropV"></output></label>
+<input id="drop" type="range" min="0" max="12" step="1" value="0">
+<div><button data-set="slide,0,drop,0">看向同一点</button><button data-set="slide,12,drop,0">沿线前移</button><button data-set="drop,8">错开 8 cm</button></div>
+<div class="result"><div class="mono" id="coords"></div><b id="gap"></b><span id="penalty"></span></div>
+<div class="hint">d 是单位方向，o 是腕相机光心，m = o × d。沿 d 移动光心时，m 保持不变。这里的参数都在代码限定的射线距离区间内，距离项忽略数值稳定用的极小量。</div>
+</div></div>
+<p class="foot"><strong>为什么还要看图像内容？</strong>　一条射线上可能有不同物体，交会位置也可能被遮挡。几何只影响注意力打分。模型还会比较外观，并让头部与腕部候选共同竞争。</p>
+</section>
+<section id="hand"><h2><i>03</i>手眼标定如何找出相机装在哪里？</h2>
+<p>两次观测同一块固定板。末端 E 的位置与朝向已知。这里简化成只求沿末端前方的安装距离 L，模拟真值为 8 cm。调整估计值，让两次反推的标定板中心重合。</p>
+<div class="split"><figure>
+<svg id="rig" viewBox="0 0 530 356" role="img" aria-label="两个末端姿态下对固定标定板中心的反推"></svg>
+<figcaption>蓝色和绿色代表两次拍摄。粗线是末端到实际光心 C 的固定偏移，实心圆是观测反推的板中心，黑色十字是真实位置。为便于理解，图中显示了实际光心和真值。</figcaption>
+</figure><div>
+<label for="length">估计安装距离 L <output id="lengthV"></output></label>
+<input id="length" type="range" min="0" max="16" step=".5" value="4">
+<label for="angle">第二次末端朝向 <output id="angleV"></output></label>
+<input id="angle" type="range" min="-55" max="30" step="1" value="-30">
+<div><button data-set="length,4,angle,-30">估短 4 cm</button><button data-set="length,8,angle,-30">正确安装值</button><button data-set="length,4,angle,30">只平移</button></div>
+<div class="result"><div>两次估计的板中心距离</div><b id="closure"></b><span id="reason"></span></div>
+<div class="hint">第一姿态为 +30°。点击“只平移”后继续调 L。即使安装距离错了，两次反推也能一起偏到同一个错误位置。此时，仅凭两次结果一致无法求出 L。</div>
+</div></div>
+<p class="foot"><strong>实机需解六个自由度</strong>　这个平面例子只演示一个平移参数，假定相机与末端同向且始终能观察板心。真实标定需包含绕不同轴的旋转，并用未参与求解的新姿态验收。</p>
+</section>
+<footer>
+<p>本地交互教学示例 · 数值由几何公式生成，未读取任何机器人测量值。三个实验独立，改变上一节的滑块不会改变下一节。</p>
+<p>对应实现　<code>prepare.py · raster</code>　/　<code>adapter.py · compute_wrist_geometry</code>　/　<code>calibration.py · solve_handeye</code></p>
+</footer></main>
+<script>
+const el=id=>document.getElementById(id),val=id=>Number(el(id).value),put=(id,text)=>el(id).textContent=text;
+const blue='#1759b3',green='#007868',pink='#bb355d',ink='#1c3642',grey='#77939f';
+const signed=n=>(n>0?'+':'')+n;
+function warp(){
+const b=val('base')/100,z=val('depth')/100,fg=500*b/z,bg=500*b/2.5,k=480;
+put('baseV',signed(val('base'))+' cm');put('depthV',z.toFixed(2)+' m');
+put('pixel','u₀ = '+(k+fg).toFixed(1)+' px');
+put('shift','前景偏移 '+signed(+fg.toFixed(1))+' px，背景偏移 '+signed(+bg.toFixed(1))+' px。');
+const half=45/z,near=x=>x>=-half&&x<half;
+let map=Array(384).fill(null);
+for(let x=-480;x<480;x++){
+ const zz=near(x)?z:2.5,j=Math.round(x+500*b/zz)+192;
+ if(j>=0&&j<384&&(!map[j]||zz<map[j].z))map[j]={z:zz,x:x};
+}
+put('missing','空洞 '+map.filter(x=>!x).length+' 列');
+for(const key of ['src','dst','ref']){
+ const c=el(key).getContext('2d');
+ for(let j=0;j<384;j++){
+ const x=j-192,front=key==='dst'?map[j]&&map[j].z===z:near(x-(key==='src'?0:fg));
+ const u=key==='dst'?map[j]?.x:x-(key==='src'?0:front?fg:bg);
+ if(u===undefined){
+  for(let y=0;y<78;y++){c.fillStyle=(y+j)%9<3?'#c74771':'#ffe0ea';c.fillRect(j,y,1,1)}
+ }else if(front){
+  c.fillStyle='hsl(214,58%,'+(38+6*Math.cos(u/half*2.6))+'%)';c.fillRect(j,0,1,78);
+  if(Math.abs(u)<half*.58){c.fillStyle='#6b9ed9';c.fillRect(j,9,1,5)}
+ }else{
+  for(let y=0;y<78;y+=13){
+   c.fillStyle=(Math.floor((u+500+(y%26?14:0))/28)+Math.floor(y/13))%2?'#dcc59d':'#ebd8b6';
+   c.fillRect(j,y,1,13);
+   if((Math.round(u)+504+(y%26?14:0))%28===0){c.fillStyle='#c5ad86';c.fillRect(j,y,1,13)}
+   c.fillStyle='#fbedd6';c.fillRect(j,y,1,1)
+  }
+ }
+ }
+ c.fillStyle='#dae6f2';c.fillRect(192,0,1,78);
+ const m=192+(key==='src'?0:Math.round(fg));c.strokeStyle='white';c.lineWidth=1.5;c.beginPath();c.arc(m,39,6,0,7);c.stroke();c.fillStyle='#fff';c.fillRect(m-10,38.5,20,1.5);c.fillRect(m-.5,29,1.5,20)
+}
+}
+const line=(a,b,color,w=2,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
+const label=(x,y,text,color=ink,align='start')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="'+align+'">'+text+'</text>';
+const dot=(a,color,r=6)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+color+'" stroke="#fff" stroke-width="1.6"/>';
+function rays(){
+const s=val('slide')/100,h=val('drop')/100;
+put('slideV',signed(val('slide'))+' cm');put('dropV',val('drop')+' cm');
+const o=[.35-.6*s,h,.6+.8*s],d=[-.6,0,.8],m=[.8*h,-.6*o[2]-.8*o[0],.6*h];
+const fmt=a=>'('+a.map(n=>n.toFixed(3)).join(', ')+')';
+el('coords').innerHTML='o = '+fmt(o)+' m<br>d = (−0.6, 0, 0.8)<br>m = '+fmt(m)+' m';
+put('gap','最近距离 '+(h*100).toFixed(1)+' cm');put('penalty','归一化距离 ≈ '+(h/Math.hypot(.05,1)).toFixed(3)+'，越小越相容。');
+const proj=([x,y,z])=>[235+550*x+245*y-140*z,295+430*y-230*z],H=proj([0,0,0]),P=proj([.05,0,1]),Q=proj([.05,h,1]),C=proj(o);
+let a='';
+for(let i=0;i<7;i++){
+ let z=i*.18,x=-.09+i*.09;
+ a+=line(proj([-.09,0,z]),proj([.45,0,z]),'#dbe5e8',1)+line(proj([x,0,0]),proj([x,0,1.08]),'#dbe5e8',1)
+}
+a+=line(H,proj([.058,0,1.16]),blue,3)+line(C,proj([-.065,h,1+.115*4/3]),green,3);
+a+=line(P,Q,pink,3,'4 4')+dot(H,blue,8)+dot(C,green,8)+dot(P,blue,7);
+if(h>0)a+=dot(Q,green,6)+label(Q[0]-10,Q[1]+17,'腕线最近点',green,'end');
+a+=label(P[0]+12,P[1]-12,'P  ·  物体点',blue)+label(H[0]-13,H[1]+26,'H₀  ·  标准光心',blue,'middle');
+a+=label(C[0]+11,C[1]+24,'C  ·  腕部光心',green,'middle');
+a+=label(390,33,'三维斜投影',grey);
+el('rays').innerHTML=a
+}
+function hand(){
+const L=val('length')/100,angle=val('angle'),delta=L-.08;
+put('lengthV',val('length').toFixed(1)+' cm');put('angleV',signed(angle)+'°');
+const proj=([x,z])=>[265+x*470,382-z*427],board=[0,.72],P=proj(board);
+let a='',ends=[];
+for(let i=0;i<9;i++)a+=line([25,42+32*i],[505,42+32*i],'#dbe5e8',1);
+a+=label(265,23,'同一块固定板',ink,'middle');
+for(const [side,ang,col,index] of [[-1,30,blue,1],[1,angle,green,2]]){
+ const q=ang*Math.PI/180,offset=(p,l)=>[p[0]+l*Math.sin(q),p[1]+l*Math.cos(q)];
+ const e=[side*.235,.21],C=proj(offset(e,.08)),E=proj(e),Q=proj(offset(board,delta)),Ce=proj(offset(e,L));ends.push(Q);
+ a+=line(C,P,grey,1.6,'5 4')+line(Ce,Q,col,2.3)+line(E,C,col,7)+dot(C,col,6)+dot(E,ink,7);
+ a+=label(E[0],E[1]+28,'E'+index+'   '+signed(ang)+'°',col,'middle')+label(C[0]+side*19,C[1]-8,'C'+index,col,'middle');
+}
+a+=line(ends[0],ends[1],pink,3,'3 4')+dot(ends[0],blue,8)+dot(ends[1],green,6);
+a+=line([P[0]-9,P[1]],[P[0]+9,P[1]],ink,2.2)+line([P[0],P[1]-9],[P[0],P[1]+9],ink,2.2);
+el('rig').innerHTML=a;
+const distance=2*Math.abs(delta)*Math.sin((30-angle)*Math.PI/360);
+put('closure',(distance*1000).toFixed(1)+' mm');
+put('reason',angle===30?'两次朝向相同，改 L 不会改变这个距离。':Math.abs(delta)<1e-7?'板心重合，估计值也与真值一致。':'两个姿态下的估计没有对上，试着把距离调到 8 cm。')
+}
+function redraw(){warp();rays();hand()}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',redraw));
+document.querySelectorAll('button[data-set]').forEach(b=>b.onclick=()=>{const a=b.dataset.set.split(',');for(let i=0;i<a.length;i+=2)el(a[i]).value=a[i+1];redraw()});
+redraw();
+</script></html>

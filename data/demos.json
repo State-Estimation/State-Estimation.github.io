@@ -1,0 +1,1992 @@
+{
+  "meta": {
+    "organization": "State-Estimation",
+    "github": "https://github.com/State-Estimation",
+    "title": {
+      "zh": "状态估计与具身智能",
+      "en": "State estimation and embodied AI"
+    },
+    "eyebrow": {
+      "zh": "机器人与具身智能实验室",
+      "en": "Robotics & Embodied AI Lab"
+    },
+    "headline": [
+      {
+        "zh": "从状态估计",
+        "en": "From state"
+      },
+      {
+        "zh": "到",
+        "en": "estimation to "
+      },
+      {
+        "zh": "具身智能",
+        "en": "embodied AI"
+      }
+    ],
+    "mission": {
+      "zh": "我们研究机器人如何感知世界、估计状态并付诸行动。从经典滤波到视觉语言动作模型（VLA），探索感知与控制的闭环。",
+      "en": "We study how robots sense, estimate and act. Our work connects classical filtering with vision-language-action models (VLAs) for closed-loop control."
+    },
+    "categories": {
+      "all": {
+        "zh": "全部",
+        "en": "All"
+      },
+      "vla": "VLA",
+      "rl-control": {
+        "zh": "强化学习与控制",
+        "en": "RL & control"
+      },
+      "bci": {
+        "zh": "脑机接口",
+        "en": "BCI"
+      },
+      "real-robot": {
+        "zh": "真机",
+        "en": "Real robots"
+      },
+      "estimation": {
+        "zh": "状态估计",
+        "en": "Estimation"
+      }
+    },
+    "statuses": {
+      "all": {
+        "zh": "全部状态",
+        "en": "All statuses"
+      },
+      "complete": {
+        "zh": "已完成",
+        "en": "Complete"
+      },
+      "active": {
+        "zh": "进行中",
+        "en": "Active"
+      },
+      "anonymous": {
+        "zh": "双盲匿名预览 · Under Review",
+        "en": "Anonymous Draft Preview · Under Review"
+      }
+    },
+    "repoPreview": {
+      "src": "media/state_estimation/quadruped_kf_preview.jpg",
+      "title": {
+        "zh": "四足机器人状态估计",
+        "en": "Quadruped state estimation"
+      },
+      "caption": {
+        "zh": "在 Gazebo 仿真中比较 KF、ESKF 与 IEKF 的定位表现。",
+        "en": "Comparing KF, ESKF and IEKF localization in Gazebo."
+      }
+    }
+  },
+  "heroReel": [
+    {
+      "track": "bci_vla",
+      "video": "d08_4stage_102s",
+      "icon": "wave",
+      "label": "BCI-VLA",
+      "title": {
+        "zh": "BCI-VLA · 单指令四阶段操作",
+        "en": "BCI-VLA · Four stages, one instruction"
+      },
+      "zoom": 1.16,
+      "x": 50,
+      "y": 18
+    },
+    {
+      "track": "reanchor",
+      "video": "wall_split_16cases",
+      "icon": "focus",
+      "label": "ReAnchor",
+      "title": {
+        "zh": "ReAnchor · 16 例分屏对照",
+        "en": "ReAnchor · 16-case split screen"
+      }
+    },
+    {
+      "track": "tennis",
+      "video": "spec544_v3_showcase",
+      "icon": "ball",
+      "label": {
+        "zh": "高速接球",
+        "en": "Tennis"
+      },
+      "title": {
+        "zh": "高速接球 · Spec544 v3",
+        "en": "Tennis · Spec544 v3"
+      }
+    },
+    {
+      "track": "box_folding",
+      "video": "dual_arm_folding_3view_4x",
+      "icon": "box",
+      "label": {
+        "zh": "双臂折盒",
+        "en": "Box folding"
+      },
+      "title": {
+        "zh": "双臂折盒 · 三视角同步",
+        "en": "Bimanual folding · Three views"
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "id": "reanchor",
+      "name": {
+        "zh": "ReAnchor",
+        "en": "ReAnchor"
+      },
+      "status": "anonymous",
+      "tags": [
+        "vla",
+        "estimation",
+        "real-robot"
+      ],
+      "description": {
+        "zh": "没有移动的相机",
+        "en": "The Camera That Didn’t Move"
+      },
+      "summary": {
+        "zh": "外部相机换了位置，腕部相机却没有动。为什么策略仍会失败？ReAnchor 用固定的腕部视角，修复外部视角变化引起的特征漂移。",
+        "en": "The external camera moves, the wrist camera stays fixed, and the policy fails. ReAnchor uses that stable wrist view to repair features distorted by the new viewpoint."
+      },
+      "cover": {
+        "video": "case_02_spatial_76deg",
+        "zoom": 2.53,
+        "x": 23,
+        "y": 55
+      },
+      "metrics": [
+        {
+          "value": "94.43%",
+          "label": {
+            "zh": "LIBERO-Plus 成功率",
+            "en": "LIBERO-Plus success"
+          }
+        },
+        {
+          "value": "+18.76 pp",
+          "label": {
+            "zh": "相对冻结模型",
+            "en": "Over frozen policy"
+          }
+        },
+        {
+          "value": "16.3M",
+          "label": {
+            "zh": "适配器参数",
+            "en": "Adapter parameters"
+          }
+        },
+        {
+          "value": "+10.2 ms",
+          "label": {
+            "zh": "每步摊销开销",
+            "en": "Overhead per step"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "id": "wall_split_16cases",
+          "src": "media/reanchor/wall_split_16cases.mp4",
+          "poster": "media/reanchor/posters/wall_split_16cases.jpg",
+          "title": {
+            "zh": "16 例同屏对照",
+            "en": "16-case split screen"
+          },
+          "caption": {
+            "zh": "LIBERO-Plus 相机偏移下，冻结的 π0.5 完成 0/16，ReAnchor 完成 16/16。",
+            "en": "Under LIBERO-Plus camera shifts, frozen π0.5 completes 0/16 cases and ReAnchor completes 16/16."
+          }
+        },
+        {
+          "id": "hero_wall_16cases",
+          "src": "media/reanchor/hero_wall_16cases.mp4",
+          "poster": "media/reanchor/posters/hero_wall_16cases.jpg",
+          "title": {
+            "zh": "16 例连续回放",
+            "en": "Continuous overview"
+          },
+          "caption": {
+            "zh": "四套任务连续播放，画中画保留腕部视角。",
+            "en": "All 16 cases across four suites, with wrist views in picture-in-picture."
+          }
+        },
+        {
+          "id": "attention_replay",
+          "src": "media/reanchor/attention_replay.mp4",
+          "poster": "media/reanchor/posters/attention_replay.jpg",
+          "title": {
+            "zh": "腕部注意力路由",
+            "en": "Wrist attention"
+          },
+          "caption": {
+            "zh": "20 Hz 跨视角回放中，末端执行器周围 3×3 窗口内的腕部注意力占比为 63.5%–64.2%。",
+            "en": "In the 20 Hz cross-view replay, the wrist receives 63.5%–64.2% of attention in a 3×3 window around the end effector."
+          }
+        },
+        {
+          "id": "case_01_spatial_unseen",
+          "src": "media/reanchor/case_01_spatial_unseen.mp4",
+          "poster": "media/reanchor/posters/case_01_spatial_unseen.jpg",
+          "title": {
+            "zh": "空间任务 · 39°",
+            "en": "Spatial · 39°"
+          },
+          "caption": {
+            "zh": "Unseen10 环绕视角下，对比标准视角、偏移原图、ReAnchor 与腕部视角。",
+            "en": "Unseen10 orbit with canonical, shifted raw, ReAnchor and wrist views side by side."
+          }
+        },
+        {
+          "id": "case_02_spatial_76deg",
+          "src": "media/reanchor/case_02_spatial_76deg.mp4",
+          "poster": "media/reanchor/posters/case_02_spatial_76deg.jpg",
+          "title": {
+            "zh": "空间任务 · 76.3°",
+            "en": "Spatial · 76.3°"
+          },
+          "caption": {
+            "zh": "大角度环绕后，观察夹爪如何定位目标。",
+            "en": "Follow the gripper as it locates the target after a wide camera orbit."
+          }
+        },
+        {
+          "id": "case_13_libero10_unseen",
+          "src": "media/reanchor/case_13_libero10_unseen.mp4",
+          "poster": "media/reanchor/posters/case_13_libero10_unseen.jpg",
+          "title": {
+            "zh": "双摩卡壶长程操作",
+            "en": "Both moka pots"
+          },
+          "caption": {
+            "zh": "LIBERO-10 的 Unseen10 视角下，连续操作两只摩卡壶。",
+            "en": "A long-horizon LIBERO-10 task with two moka pots under an Unseen10 viewpoint."
+          }
+        },
+        {
+          "id": "case_16_libero10_76deg",
+          "src": "media/reanchor/case_16_libero10_76deg.mp4",
+          "poster": "media/reanchor/posters/case_16_libero10_76deg.jpg",
+          "title": {
+            "zh": "长程任务 · 76.3°",
+            "en": "LIBERO-10 · 76.3°"
+          },
+          "caption": {
+            "zh": "在 76.3° 环绕偏移下，跟踪 LIBERO-10 多步操作。",
+            "en": "Track the multi-step LIBERO-10 rollout across a 76.3° orbit."
+          }
+        }
+      ],
+      "figures": [
+        {
+          "id": "fig1_teaser_anon",
+          "src": "media/reanchor/fig1_teaser_anon.png",
+          "title": {
+            "zh": "视角变化与动作误差",
+            "en": "Viewpoint shift and action error"
+          },
+          "caption": {
+            "zh": "图 1 · 腕部与外部 KV 修复对比、闭环评测及双腕平台。",
+            "en": "Fig. 1 · Wrist and external KV interventions, closed-loop results and the dual-wrist platform."
+          }
+        },
+        {
+          "id": "fig2_mechanism",
+          "src": "media/reanchor/fig2_mechanism.png",
+          "title": {
+            "zh": "腕部漂移如何放大",
+            "en": "How wrist drift grows"
+          },
+          "caption": {
+            "zh": "图 2 · 不同骨干网络的逐层漂移与流匹配 ODE 的 3.19× 放大效应。",
+            "en": "Fig. 2 · Layerwise wrist drift across backbones and 3.19× amplification through the flow-matching ODE."
+          }
+        },
+        {
+          "id": "fig3_method",
+          "src": "media/reanchor/fig3_method.png",
+          "title": {
+            "zh": "ReAnchor 架构",
+            "en": "ReAnchor architecture"
+          },
+          "caption": {
+            "zh": "图 3 · 单视角合成偏移、多腕 Plücker 注意力与可见性门控残差。",
+            "en": "Fig. 3 · Synthetic shifts from one view, multi-wrist Plücker attention and visibility-gated residuals."
+          }
+        },
+        {
+          "id": "fig4_closure",
+          "src": "media/reanchor/fig4_closure.png",
+          "title": {
+            "zh": "反事实腕部交换",
+            "en": "Counterfactual wrist swaps"
+          },
+          "caption": {
+            "zh": "图 4 · 从特征修复到跨骨干泛化，检验腕部信息的作用。",
+            "en": "Fig. 4 · Testing the role of wrist features through circuit repair and cross-backbone generalization."
+          }
+        },
+        {
+          "id": "fig5_dual_wrist_anon",
+          "src": "media/reanchor/fig5_dual_wrist_anon.png",
+          "title": {
+            "zh": "双腕真机评测方案",
+            "en": "Dual-wrist evaluation protocol"
+          },
+          "caption": {
+            "zh": "图 5 · 对照相机安装位 V0、A、B、C，统一接近、抓取和放置流程。",
+            "en": "Fig. 5 · Planned approach, grasp and placement trials with camera mounts V0, A, B and C."
+          }
+        },
+        {
+          "id": "attention_summary",
+          "src": "media/reanchor/attention_summary.png",
+          "title": {
+            "zh": "注意力路由汇总",
+            "en": "Attention routing summary"
+          },
+          "caption": {
+            "zh": "以 20 Hz 采样，比较末端附近与其他区域的注意力。",
+            "en": "A 20 Hz comparison of attention near the end effector and elsewhere."
+          }
+        }
+      ],
+      "lab": {
+        "src": "projects/reanchor-geometry-lab.html",
+        "title": {
+          "zh": "交互式几何实验室",
+          "en": "Interactive Geometry Lab"
+        },
+        "caption": {
+          "zh": "拖动滑块，探索深度重投影与空洞、三维 Plücker 射线距离和手眼标定。",
+          "en": "Move the sliders to explore depth reprojection and holes, 3D Plücker ray distance and hand–eye calibration."
+        }
+      },
+      "chart": {
+        "type": "grouped",
+        "title": {
+          "zh": "腕部信息在不同骨干上的作用",
+          "en": "Wrist features across backbones"
+        },
+        "caption": {
+          "zh": "π0.5 评测 1,599 个视角偏移；GR00T-N1.6 与 SmolVLA 各评测 320 个分布外偏移（单视角合成训练）。",
+          "en": "π0.5 evaluated on 1,599 shifts; GR00T-N1.6 and SmolVLA on 320 OOD shifts (single-view synthetic training)."
+        },
+        "legend": [
+          {
+            "zh": "原始偏移",
+            "en": "Raw OOD"
+          },
+          {
+            "zh": "去除腕部",
+            "en": "Without wrist"
+          },
+          {
+            "zh": "完整模型",
+            "en": "Full ReAnchor"
+          }
+        ],
+        "groups": [
+          {
+            "label": "π0.5",
+            "values": [
+              75.67,
+              72.86,
+              94.43
+            ]
+          },
+          {
+            "label": "GR00T-N1.6",
+            "values": [
+              39.38,
+              43.44,
+              85.94
+            ]
+          },
+          {
+            "label": "SmolVLA",
+            "values": [
+              27.81,
+              37.81,
+              51.88
+            ]
+          }
+        ]
+      },
+      "findings": [
+        {
+          "title": {
+            "zh": "不动的腕部视角也会漂移",
+            "en": "Even a fixed wrist view drifts"
+          },
+          "body": {
+            "zh": "在冻结 π0.5 的 345 对状态中，仅还原腕部 KV 就让三维动作误差降低 53.0%。还原外部 KV 降低 34.7%，差值为 18.3 个百分点，95% 置信区间为 [13.2, 23.9]。",
+            "en": "Across 345 paired states in frozen π0.5, restoring canonical wrist KV alone cuts 3D action error by 53.0%. Restoring external KV cuts it by 34.7%, a gap of 18.3 pp (95% CI [13.2, 23.9])."
+          }
+        },
+        {
+          "title": {
+            "zh": "最后三步最关键",
+            "en": "The final three steps matter most"
+          },
+          "body": {
+            "zh": "十步流匹配 ODE 在教师强制和自由运行下分别把速度漂移放大 3.19× 和 1.87×。仅修复第 8–10 步的腕部 KV，误差降低 44.5%，第 1–3 步仅降低 6.5%。",
+            "en": "The ten-step flow-matching ODE amplifies velocity drift 3.19× under teacher forcing and 1.87× in free runs. Repairing wrist KV at steps 8–10 cuts error by 44.5%, versus 6.5% at steps 1–3."
+          }
+        },
+        {
+          "title": {
+            "zh": "从单视角示范学习",
+            "en": "Learning from one view"
+          },
+          "body": {
+            "zh": "适配器仅占 π0.5 参数量的 0.49%，保留近恒等捷径并冻结策略。深度重投影合成新视角，多腕 Plücker 联合注意力与有界可见性门控残差修复特征。无需偏移示范或动作标签。",
+            "en": "The adapter adds 0.49% of π0.5’s parameters and keeps a near-identity shortcut. Depth reprojection synthesizes shifts. Joint Plücker attention and bounded visibility-gated residuals repair features with frozen weights, zero displaced demos and zero action labels."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "title": {
+            "zh": "视角偏移与泛化",
+            "en": "Viewpoint shifts and generalization"
+          },
+          "headers": [
+            {
+              "zh": "评测集",
+              "en": "Evaluation"
+            },
+            {
+              "zh": "基线",
+              "en": "Baseline"
+            },
+            {
+              "zh": "完整模型（预测 D̂₀）",
+              "en": "Full (pred. D̂₀)"
+            },
+            {
+              "zh": "增益",
+              "en": "Gain"
+            }
+          ],
+          "rows": [
+            [
+              "LIBERO-Plus",
+              "75.67%",
+              "94.43%",
+              "+18.76 pp"
+            ],
+            [
+              {
+                "zh": "环绕 ≥50°",
+                "en": "Orbit ≥50°"
+              },
+              "49.28%",
+              "94.95%",
+              "+45.67 pp"
+            ],
+            [
+              "LIBERO-10",
+              "54.18%",
+              "89.02%",
+              "+34.84 pp"
+            ],
+            [
+              {
+                "zh": "Unseen10 · 配对视角参考",
+                "en": "Unseen10 · paired-view reference"
+              },
+              "87.24%",
+              "88.54%",
+              "+1.30 pp"
+            ]
+          ]
+        },
+        {
+          "title": {
+            "zh": "腕部增益",
+            "en": "Wrist gains"
+          },
+          "headers": [
+            {
+              "zh": "骨干网络",
+              "en": "Backbone"
+            },
+            {
+              "zh": "去除腕部",
+              "en": "Without wrist"
+            },
+            {
+              "zh": "完整模型",
+              "en": "Full model"
+            },
+            {
+              "zh": "报告增益",
+              "en": "Reported gain"
+            }
+          ],
+          "rows": [
+            [
+              "π0.5",
+              "72.86%",
+              "94.43%",
+              "+21.58 pp"
+            ],
+            [
+              "GR00T-N1.6",
+              "43.44%",
+              "85.94%",
+              "+42.50 pp"
+            ],
+            [
+              "SmolVLA",
+              "37.81%",
+              "51.88%",
+              "+14.06 pp"
+            ]
+          ]
+        }
+      ],
+      "note": {
+        "zh": "配对视角参考成功率为 95.25%，报告的参考增益保留率为 95.85%。",
+        "en": "The paired-view reference succeeds in 95.25% of trials. Reported retention of the reference gain is 95.85%."
+      },
+      "links": [],
+      "upcomingSlots": [
+        {
+          "zh": "双腕真机评测回放",
+          "en": "Dual-wrist evaluation replays"
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": {
+        "zh": "高速网球接球机器人",
+        "en": "High-speed tennis robot"
+      },
+      "status": "active",
+      "tags": [
+        "rl-control",
+        "estimation"
+      ],
+      "description": {
+        "zh": "在移动中接住高速来球",
+        "en": "Catching at speed, in motion"
+      },
+      "summary": {
+        "zh": "从对手挥拍开始预测。全向高速接球底盘（Spec544）结合蝶翼网、六区域同步双目视觉和 69 维非对称 PPO，在到球前调整位置与速度。",
+        "en": "Prediction begins at the opponent’s swing. An omnidirectional high-speed chassis (Spec544), butterfly wing net, six synchronized stereo regions and a 69D asymmetric PPO policy coordinate the moving catch."
+      },
+      "cover": {
+        "video": "spec544_v3_showcase",
+        "zoom": 1.87,
+        "x": 5,
+        "y": 56,
+        "center": 5
+      },
+      "metrics": [
+        {
+          "value": "51.74%",
+          "label": {
+            "zh": "接球成功率",
+            "en": "Catch rate"
+          }
+        },
+        {
+          "value": "11.58 ms",
+          "label": {
+            "zh": "双目批量推理",
+            "en": "Stereo inference"
+          }
+        },
+        {
+          "value": "16.3 ms",
+          "label": {
+            "zh": "首次移动 P50",
+            "en": "First move P50"
+          }
+        },
+        {
+          "value": "47.9 m/s",
+          "label": {
+            "zh": "数据集最高球速",
+            "en": "Peak dataset speed"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "id": "spec544_v3_showcase",
+          "src": "media/tennis/spec544_v3_showcase.mp4",
+          "poster": "media/tennis/posters/spec544_v3_showcase.jpg",
+          "title": {
+            "zh": "Spec544 v3 · 七章闭环",
+            "en": "Spec544 v3 · Seven chapters"
+          },
+          "caption": {
+            "zh": "30 自由度对手依次展示 31.1 m/s 平击、1,281 rpm 上旋、下旋切球、慢喂球、6.8 m 高吊球、六球连击与五球自由回合。",
+            "en": "A 30-DoF opponent serves flat at 31.1 m/s, hits 1,281 rpm topspin, slices, feeds slowly, lobs to 6.8 m, then plays six-ball and five-ball free rallies."
+          }
+        },
+        {
+          "id": "unified_3d_compare",
+          "src": "media/tennis/unified_3d_compare.mp4",
+          "poster": "media/tennis/posters/unified_3d_compare.jpg",
+          "title": {
+            "zh": "59 维与 69 维策略",
+            "en": "59D vs 69D policies"
+          },
+          "caption": {
+            "zh": "Isaac Sim 6.2 中比较基线与统一模型，观察 R0 二维骨架和自主出现的分腿垫步。",
+            "en": "Compare the baseline and unified model in Isaac Sim 6.2, including the R0 keypoint skeleton and an emergent split-step."
+          }
+        },
+        {
+          "id": "unified_6roi_dashboard",
+          "src": "media/tennis/unified_6roi_dashboard.mp4",
+          "poster": "media/tennis/posters/unified_6roi_dashboard.jpg",
+          "title": {
+            "zh": "六区域同步双目",
+            "en": "Six stereo regions"
+          },
+          "caption": {
+            "zh": "球场遥测与六区域实时画面同步，FP16 批量推理耗时 11.58 ms。",
+            "en": "Synchronized court telemetry and six regions of interest with 11.58 ms batched FP16 inference."
+          }
+        },
+        {
+          "id": "r0_4k_yolo_proof",
+          "src": "media/tennis/r0_4k_yolo_proof.mp4",
+          "poster": "media/tennis/posters/r0_4k_yolo_proof.jpg",
+          "title": {
+            "zh": "4K 小目标检测",
+            "en": "4K detector test"
+          },
+          "caption": {
+            "zh": "在 −50 ms 时，R0 原比例 640 区域检出网球（置信度 0.79，误差 1.1 px），2160→640 全图缩放漏检（0.00）。",
+            "en": "At −50 ms, R0 at 1:1 (640) detects the ball with 0.79 confidence and 1.1 px error. The 2160→640 global tile misses it (0.00)."
+          }
+        },
+        {
+          "id": "isaac_5cases_replay",
+          "src": "media/tennis/isaac_5cases_replay.mp4",
+          "poster": "media/tennis/posters/isaac_5cases_replay.jpg",
+          "title": {
+            "zh": "五例物理回放",
+            "en": "Five physics replays"
+          },
+          "caption": {
+            "zh": "Isaac Sim 6.2 的 240 Hz PhysX 回放覆盖截击、1,461 rpm 弹地球和三类失败。",
+            "en": "240 Hz PhysX replays in Isaac Sim 6.2 cover a volley, a 1,461 rpm bounce and three failure modes."
+          }
+        },
+        {
+          "id": "student_noise_rollouts",
+          "src": "media/tennis/student_noise_rollouts.mp4",
+          "poster": "media/tennis/posters/student_noise_rollouts.jpg",
+          "title": {
+            "zh": "视觉噪声压力测试",
+            "en": "Vision noise test"
+          },
+          "caption": {
+            "zh": "在实测和两倍极端噪声下观察学生策略，以及逐步收窄的 ±2σ 不确定区间。",
+            "en": "Watch the student policy under measured and doubled vision noise as the ±2σ uncertainty bands narrow."
+          }
+        }
+      ],
+      "figures": [
+        {
+          "id": "fig_butterfly_wing_blueprint",
+          "src": "media/tennis/fig_butterfly_wing_blueprint.png",
+          "title": {
+            "zh": "可展开蝶翼网",
+            "en": "Deployable butterfly wing net"
+          },
+          "caption": {
+            "zh": "开口从约 80 cm 扩至 132 cm，在 64° 双目视场内验证遮挡为 0 像素。",
+            "en": "The opening expands from about 80 to 132 cm with zero pixels occluded in the 64° stereo field of view."
+          }
+        },
+        {
+          "id": "fig_08_rl_progression",
+          "src": "media/tennis/fig_08_rl_progression.png",
+          "title": {
+            "zh": "策略演进与噪声鲁棒性",
+            "en": "Policy and noise robustness"
+          },
+          "caption": {
+            "zh": "原球池从 8.9% 到特权教师的 58.4%，并比较四种噪声条件下的学生策略。",
+            "en": "Original pool results from 8.9% to 58.4% with a privileged teacher, plus student performance in four noise regimes."
+          }
+        },
+        {
+          "id": "fig_09_highspeed_bottleneck",
+          "src": "media/tennis/fig_09_highspeed_bottleneck.png",
+          "title": {
+            "zh": "高速接球上界",
+            "en": "High-speed catch bounds"
+          },
+          "caption": {
+            "zh": "对照底盘加速度、延迟和高度窗口，评估移动接球的可达性。",
+            "en": "A strict moving-catch bound isolates sensitivity to acceleration, latency and height."
+          }
+        },
+        {
+          "id": "fig_07_motion_estimation",
+          "src": "media/tennis/fig_07_motion_estimation.png",
+          "title": {
+            "zh": "运动视觉与 EKF",
+            "en": "Motion vision and EKF"
+          },
+          "caption": {
+            "zh": "10 m 深度处，双目基线误差会被放大 27×。",
+            "en": "At 10 m depth, a stereo baseline error is amplified 27×."
+          }
+        },
+        {
+          "id": "fig_01_detection_gallery",
+          "src": "media/tennis/fig_01_detection_gallery.png",
+          "title": {
+            "zh": "4K 检测图集",
+            "en": "4K detection gallery"
+          },
+          "caption": {
+            "zh": "从 21 m、15 m、8 m 到 1 m，对比 640 和 1920 像素的检测区域。",
+            "en": "Compare 640 and 1920 pixel regions at distances of 21, 15, 8 and 1 m."
+          }
+        },
+        {
+          "id": "fig_06_controller_oracle",
+          "src": "media/tennis/fig_06_controller_oracle.png",
+          "title": {
+            "zh": "传统控制器上限",
+            "en": "Controller oracle"
+          },
+          "caption": {
+            "zh": "传统控制器在理想观测下的接球率为 8.9%、12.2% 和 18.1%。",
+            "en": "Traditional controllers with oracle observations reach 8.9%, 12.2% and 18.1%."
+          }
+        }
+      ],
+      "chart": {
+        "type": "bars",
+        "title": {
+          "zh": "接球率的演进",
+          "en": "Catch-rate progression"
+        },
+        "caption": {
+          "zh": "从停稳接球到移动接球。最后两项为 Spec544 v3 的两组评测，原球池教师策略另见图集。",
+          "en": "From stopping first to catching in motion. The final two results are separate Spec544 v3 evaluations. See the gallery for the original teacher benchmark."
+        },
+        "labels": [
+          {
+            "zh": "传统停稳",
+            "en": "Stop-Catch"
+          },
+          {
+            "zh": "移动 TOP",
+            "en": "Moving TOP"
+          },
+          {
+            "zh": "全向 69d",
+            "en": "Unified 69d"
+          },
+          {
+            "zh": "蝶翼网 v1",
+            "en": "WingNet v1"
+          },
+          {
+            "zh": "蝶翼网 v2",
+            "en": "WingNet v2"
+          },
+          {
+            "zh": "v3 Full-DR",
+            "en": "v3 Full-DR"
+          },
+          {
+            "zh": "v3 (88.1% Ora)",
+            "en": "v3 (88.1% Ora)"
+          }
+        ],
+        "values": [
+          8.9,
+          18.8,
+          29.6,
+          38.5,
+          40.2,
+          48.59,
+          51.74
+        ]
+      },
+      "findings": [
+        {
+          "title": {
+            "zh": "先找出底盘的极限",
+            "en": "Finding the chassis limit"
+          },
+          "body": {
+            "zh": "13,600 条轨迹的到球时间中位数为 1.25 s。3,600 个方向的移动接球上界覆盖 PPO 接住的全部 4,780 球。影响由大到小依次是加速度、延迟、最低接球高度。",
+            "en": "Median arrival time across 13,600 trajectories is 1.25 s. A 3,600-direction bound covers all 4,780 PPO catches. Acceleration matters most, followed by latency and the minimum catch height."
+          }
+        },
+        {
+          "title": {
+            "zh": "把第一次反弹算准",
+            "en": "Predicting the first bounce"
+          },
+          "body": {
+            "zh": "交替曝光使 EKF 跳变在 10 m 处放大 27×，纵向 P90 从 22 增至 75 cm。高频 IMU 与编码器提供相对位姿。解析旋转与反弹估计让弹后 P90 从 15.65 降至 1.58 cm，约缩小 10×。",
+            "en": "Alternating exposures amplify EKF jumps 27× at 10 m, raising longitudinal P90 from 22 to 75 cm. High-rate IMU and encoder data provide relative pose. Analytical spin and bounce estimates cut post-bounce P90 about 10×, from 15.65 to 1.58 cm."
+          }
+        },
+        {
+          "title": {
+            "zh": "从挥拍中提前起步",
+            "en": "Reading the swing"
+          },
+          "body": {
+            "zh": "R0 提供二维挥拍线索。六球连续回合中，策略自主学出分腿垫步，触球速度下降 29%。51.74% 的接球率达到实际延迟理想策略的 88.1%，静止延迟理想策略的 99.2%。",
+            "en": "R0 provides a 2D swing cue. In six-ball rallies the policy learns a split-step, reducing impact speed by 29%. A 51.74% catch rate reaches 88.1% of the actual-delay oracle and 99.2% of the stationary-delay oracle."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "title": {
+            "zh": "接球与仿真基准",
+            "en": "Catching and simulation"
+          },
+          "headers": [
+            {
+              "zh": "场景",
+              "en": "Setting"
+            },
+            {
+              "zh": "条件",
+              "en": "Condition"
+            },
+            {
+              "zh": "结果",
+              "en": "Result"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "zh": "传统控制",
+                "en": "Traditional control"
+              },
+              {
+                "zh": "停稳 / 调优 TOP / 移动 TOP",
+                "en": "Stop / tuned TOP / moving TOP"
+              },
+              "8.9% / 12.2% / 18.8%"
+            ],
+            [
+              "Spec544 v3",
+              {
+                "zh": "Full-DR 无界，n = 1,024",
+                "en": "Full-DR unbounded, n = 1,024"
+              },
+              "48.59%"
+            ],
+            [
+              {
+                "zh": "人类对手",
+                "en": "Human opponent"
+              },
+              {
+                "zh": "慢喂球 / 高吊球",
+                "en": "Slow feeds / high lob"
+              },
+              "84.9%, 90.1% / 83.7%"
+            ],
+            [
+              {
+                "zh": "GPU 代理仿真",
+                "en": "GPU surrogate"
+              },
+              {
+                "zh": "32,768 并行环境",
+                "en": "32,768 parallel environments"
+              },
+              "14,000 eps/s"
+            ],
+            [
+              "Isaac Sim 6.2 PhysX",
+              {
+                "zh": "飞行中位误差 / 反弹误差",
+                "en": "Median flight / bounce error"
+              },
+              "0.024 mm / 1.2 mm"
+            ]
+          ]
+        },
+        {
+          "title": {
+            "zh": "高速数据集敏感性",
+            "en": "High-speed dataset sensitivity"
+          },
+          "headers": [
+            {
+              "zh": "参数",
+              "en": "Parameter"
+            },
+            {
+              "zh": "条件",
+              "en": "Condition"
+            },
+            {
+              "zh": "可达率或增益",
+              "en": "Reachability or gain"
+            }
+          ],
+          "rows": [
+            [
+              "spec5_iso",
+              {
+                "zh": "移动接球上界",
+                "en": "Moving-catch bound"
+              },
+              "14.6% → 24.5%"
+            ],
+            [
+              "spec5_iso",
+              {
+                "zh": "高度窗口 0.50–1.50 m",
+                "en": "Height window 0.50–1.50 m"
+              },
+              "32.4% / 34.1%"
+            ],
+            [
+              "a_max",
+              {
+                "zh": "加速度",
+                "en": "Acceleration"
+              },
+              "26.0% → 63.8%"
+            ],
+            [
+              "v_max",
+              "5 → 8",
+              "+0.5 pp"
+            ],
+            [
+              {
+                "zh": "延迟",
+                "en": "Latency"
+              },
+              "−50 ms",
+              "+2.6–3.6 pp"
+            ],
+            [
+              {
+                "zh": "高度下限",
+                "en": "Height floor"
+              },
+              "0.50 m",
+              "+8.1 pp"
+            ]
+          ]
+        }
+      ],
+      "links": [],
+      "upcomingSlots": [
+        {
+          "zh": "更多连续回合",
+          "en": "More continuous rallies"
+        }
+      ]
+    },
+    {
+      "id": "bci_vla",
+      "name": {
+        "zh": "BCI-VLA 脑控厨房",
+        "en": "BCI-VLA kitchen"
+      },
+      "status": "active",
+      "tags": [
+        "vla",
+        "bci",
+        "rl-control"
+      ],
+      "description": {
+        "zh": "从脑电意图到双臂协作",
+        "en": "From brain signals to bimanual action"
+      },
+      "summary": {
+        "zh": "稳态视觉诱发电位（SSVEP）传递选择，语义桥把选择转成可执行指令。厨房中的双臂策略接手洗涤、加热、装盘和送餐。",
+        "en": "A steady-state visual evoked potential (SSVEP) encodes a choice. A semantic bridge turns it into an instruction for two arms to wash, heat, plate and deliver food."
+      },
+      "cover": {
+        "video": "d09_v4_wash_zoom",
+        "zoom": 1.1,
+        "x": 50,
+        "y": 37
+      },
+      "metrics": [
+        {
+          "value": "72.7%",
+          "label": {
+            "zh": "核心任务成功率",
+            "en": "Core task success"
+          }
+        },
+        {
+          "value": "0.40 s",
+          "label": {
+            "zh": "脑电解码窗口",
+            "en": "EEG decoding window"
+          }
+        },
+        {
+          "value": "0/95",
+          "label": {
+            "zh": "关节限位裁剪",
+            "en": "Joint-limit clips"
+          }
+        },
+        {
+          "value": "0.970",
+          "label": {
+            "zh": "停滞检测 AUROC",
+            "en": "Stall detection AUROC"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "id": "d08_4stage_102s",
+          "src": "media/bci_vla/d08_4stage_102s.mp4",
+          "poster": "media/bci_vla/posters/d08_4stage_102s.jpg",
+          "title": {
+            "zh": "D08 · 四阶段闭环",
+            "en": "D08 · Four stages"
+          },
+          "caption": {
+            "zh": "首次用一句话完成四阶段任务，历时 102.7 s，托盘倾角 0.013 rad。",
+            "en": "The first four-stage completion from one sentence takes 102.7 s with 0.013 rad tray tilt."
+          }
+        },
+        {
+          "id": "b1_rtc_ec15",
+          "src": "media/bci_vla/b1_rtc_ec15.mp4",
+          "poster": "media/bci_vla/posters/b1_rtc_ec15.jpg",
+          "title": {
+            "zh": "B1 · RTC 送餐",
+            "en": "B1 · RTC delivery"
+          },
+          "caption": {
+            "zh": "训练式 RTC（ec=15，delay=6）让双臂平稳送餐，Rclip=0，倾角 0.078 rad。",
+            "en": "Trained RTC (ec=15, delay=6) delivers the tray smoothly with Rclip=0 and 0.078 rad tilt."
+          }
+        },
+        {
+          "id": "fail_v4_b1_nortc",
+          "src": "media/bci_vla/fail_v4_b1_nortc.mp4",
+          "poster": "media/bci_vla/posters/fail_v4_b1_nortc.jpg",
+          "title": {
+            "zh": "B1 · 开环停滞",
+            "en": "B1 · Open-loop stall"
+          },
+          "caption": {
+            "zh": "未启用 RTC 时，动作块之间的不连续导致右臂关节限位裁剪，Rclip>600。",
+            "en": "Without RTC, discontinuities between action chunks cause the right arm to stall at its joint limit (Rclip>600)."
+          }
+        },
+        {
+          "id": "d06_3stage_43s",
+          "src": "media/bci_vla/d06_3stage_43s.mp4",
+          "poster": "media/bci_vla/posters/d06_3stage_43s.jpg",
+          "title": {
+            "zh": "D06 · 三阶段指令",
+            "en": "D06 · Three stages"
+          },
+          "caption": {
+            "zh": "粗粒度提示下用时 43.5 s，完成率为 v3 的 3×。",
+            "en": "A coarse prompt leads to completion in 43.5 s, at 3× the v3 success rate."
+          }
+        },
+        {
+          "id": "l2_banana_wash",
+          "src": "media/bci_vla/l2_banana_wash.mp4",
+          "poster": "media/bci_vla/posters/l2_banana_wash.jpg",
+          "title": {
+            "zh": "L2 · 清洗香蕉",
+            "en": "L2 · Banana wash"
+          },
+          "caption": {
+            "zh": "清洗 2 s 后 PBR 材质切换，随后关水、装盘。v3 的 0/5 提升至 v4 的 5/5。",
+            "en": "The PBR texture switches after 2 s of washing. The robot turns off the tap and plates the banana, up from 0/5 in v3 to 5/5 in v4."
+          }
+        },
+        {
+          "id": "c04_microwave_full",
+          "src": "media/bci_vla/c04_microwave_full.mp4",
+          "poster": "media/bci_vla/posters/c04_microwave_full.jpg",
+          "title": {
+            "zh": "C04 · 微波加热",
+            "en": "C04 · Microwave"
+          },
+          "caption": {
+            "zh": "完整执行 R1→R4→R2，绿灯保持点亮。成功次数从 v3 的 2/5 提升至 v4 的 5/5。",
+            "en": "R1→R4→R2 with a latched green LED. Success improves from 2/5 in v3 to 5/5 in v4."
+          }
+        },
+        {
+          "id": "d09_v4_wash_zoom",
+          "src": "media/bci_vla/d09_v4_wash_zoom.mp4",
+          "poster": "media/bci_vla/posters/d09_v4_wash_zoom.jpg",
+          "title": {
+            "zh": "D09 · 水槽特写",
+            "en": "D09 · Sink close-up"
+          },
+          "caption": {
+            "zh": "清洗至 2.0 s 时出现带光泽的三维 PBR 水滴，标记可见状态变化。",
+            "en": "Glossy 3D PBR droplets appear at 2.0 s, making the wash transition visible."
+          }
+        },
+        {
+          "id": "v5_l1_banana",
+          "src": "media/bci_vla/v5_l1_banana.mp4",
+          "poster": "media/bci_vla/posters/v5_l1_banana.jpg",
+          "title": {
+            "zh": "v5 · 途中旋转",
+            "en": "v5 · In-transit turn"
+          },
+          "caption": {
+            "zh": "新版运动学规划器在移动中同步旋转香蕉，无关节限位裁剪。",
+            "en": "The new kinematic planner rotates the banana in transit without joint-limit clipping."
+          }
+        },
+        {
+          "id": "v5_r5_hotdog",
+          "src": "media/bci_vla/v5_r5_hotdog.mp4",
+          "poster": "media/bci_vla/posters/v5_r5_hotdog.jpg",
+          "title": {
+            "zh": "v5 · 对称抓取",
+            "en": "v5 · Symmetric grasp"
+          },
+          "caption": {
+            "zh": "利用平行夹爪的 180° 对称性选择抓取姿态，消除 199° 的腕部翻转。",
+            "en": "Using the parallel gripper’s 180° symmetry removes a 199° wrist flip."
+          }
+        }
+      ],
+      "comparison": {
+        "title": {
+          "zh": "同一托盘，两种控制方式",
+          "en": "One tray, two controllers"
+        },
+        "before": {
+          "video": "fail_v4_b1_nortc",
+          "label": {
+            "zh": "改进前 · 开环停滞",
+            "en": "Before · Open-loop stall"
+          },
+          "detail": "noRTC · Rclip > 600"
+        },
+        "after": {
+          "video": "b1_rtc_ec15",
+          "label": {
+            "zh": "改进后 · 平稳送达",
+            "en": "After · Smooth delivery"
+          },
+          "detail": {
+            "zh": "训练式 RTC · ec=15 · delay=6 · Rclip=0",
+            "en": "Trained RTC · ec=15 · delay=6 · Rclip=0"
+          }
+        }
+      },
+      "figures": [
+        {
+          "id": "v4_22k_training_curves",
+          "src": "media/bci_vla/v4_22k_training_curves.png",
+          "title": {
+            "zh": "v4 训练曲线",
+            "en": "v4 training curves"
+          },
+          "caption": {
+            "zh": "第 0–21,999 步的损失从 0.0754 降至 0.000214。VLM 采用差分学习率以避免遗忘。",
+            "en": "Loss falls from 0.0754 to 0.000214 across steps 0–21,999 with a differential VLM learning rate to prevent forgetting."
+          }
+        },
+        {
+          "id": "fruit_wash_pbr_compare",
+          "src": "media/bci_vla/fruit_wash_pbr_compare.png",
+          "title": {
+            "zh": "清洗前后的水果",
+            "en": "Fruit before and after washing"
+          },
+          "caption": {
+            "zh": "四种水果的三维 PBR 材质对比。",
+            "en": "A side-by-side look at 3D PBR textures on four fruits."
+          }
+        },
+        {
+          "id": "markov_6states_main",
+          "src": "media/bci_vla/markov_6states_main.jpg",
+          "title": {
+            "zh": "六种可见状态",
+            "en": "Six observable states"
+          },
+          "caption": {
+            "zh": "未洗、清洗中、已洗，以及微波炉熄灯、黄灯、绿灯保持。",
+            "en": "Unwashed, washing and washed, plus microwave off, amber and latched green."
+          }
+        },
+        {
+          "id": "strip_d08_success",
+          "src": "media/bci_vla/strip_d08_success.jpg",
+          "title": {
+            "zh": "D08 关键帧",
+            "en": "D08 storyboard"
+          },
+          "caption": {
+            "zh": "从单句指令到四阶段送餐完成。",
+            "en": "Keyframes from one sentence to a completed four-stage delivery."
+          }
+        },
+        {
+          "id": "ssvep_fixed_accuracy",
+          "src": "media/bci_vla/ssvep_fixed_accuracy.svg",
+          "title": {
+            "zh": "SSVEP 跨会话精度",
+            "en": "SSVEP across sessions"
+          },
+          "caption": {
+            "zh": "无需训练的三频带 FBCCA 在 0.40 s 窗口下达到 89.7%–90.0%。",
+            "en": "Training-free three-band FBCCA reaches 89.7%–90.0% at 0.40 s."
+          },
+          "labels": [
+            {
+              "zh": "冻结留出会话的固定窗口准确率",
+              "en": "Fixed-window accuracy on frozen heldout sessions"
+            },
+            {
+              "zh": "B2 正式留出集",
+              "en": "B2 formal heldout"
+            },
+            {
+              "zh": "脑电证据时长（秒）",
+              "en": "EEG evidence duration (s)"
+            },
+            {
+              "zh": "S7 压力测试留出集",
+              "en": "S7 stress heldout"
+            },
+            {
+              "zh": "准确率采用开发集选定的配置。S7 使用冻结的公共通道子集 [2,4,7]。",
+              "en": "Accuracy uses the selected Dev configuration; S7 uses the frozen common-channel subset [2,4,7]."
+            }
+          ]
+        },
+        {
+          "id": "ssvep_risk_coverage",
+          "src": "media/bci_vla/ssvep_risk_coverage.svg",
+          "title": {
+            "zh": "风险与覆盖率",
+            "en": "Risk and coverage"
+          },
+          "caption": {
+            "zh": "嵌套折外评估下的上下文安全缩放前沿。",
+            "en": "The context-safe scaling frontier under nested out-of-fold evaluation."
+          },
+          "labels": [
+            {
+              "zh": "上下文风险与覆盖率前沿",
+              "en": "Context risk–coverage frontier"
+            },
+            {
+              "zh": "上下文一致时的应用率 / 符合条件的试验",
+              "en": "Congruent Context application rate / eligible trial"
+            },
+            {
+              "zh": "上下文不一致时错误应用引发的风险",
+              "en": "Incongruent induced risk among wrong-context applications"
+            },
+            {
+              "zh": "主采集批次的折外评估，q_top 扫描范围为 0.45–0.95，虚线表示第二组。",
+              "en": "Primary acquisition-campaign OOF; q_top swept 0.45–0.95; dashed lines denote Track 2."
+            },
+            {
+              "zh": "T1 M35 保守策略",
+              "en": "T1 M35 conservative"
+            },
+            {
+              "zh": "T1 M36 多视角规则",
+              "en": "T1 M36 multi-view rule"
+            },
+            {
+              "zh": "T1 M36 逻辑回归",
+              "en": "T1 M36 logistic"
+            },
+            {
+              "zh": "T1 M36 逻辑回归与视角保护",
+              "en": "T1 M36 logistic + view guard"
+            },
+            {
+              "zh": "T2 M35 保守策略",
+              "en": "T2 M35 conservative"
+            },
+            {
+              "zh": "T2 M36 多视角规则",
+              "en": "T2 M36 multi-view rule"
+            },
+            {
+              "zh": "T2 M36 逻辑回归",
+              "en": "T2 M36 logistic"
+            },
+            {
+              "zh": "T2 M36 逻辑回归与视角保护",
+              "en": "T2 M36 logistic + view guard"
+            }
+          ]
+        }
+      ],
+      "chart": {
+        "type": "curve",
+        "title": {
+          "zh": "执行块长度与成功率",
+          "en": "Execution length and success"
+        },
+        "caption": {
+          "zh": "九项核心任务中，训练式 RTC 的 exec_chunk 在 15 时达到峰值。无 RTC 的开环结果作为独立基线。",
+          "en": "Trained RTC peaks at exec_chunk = 15 across nine core tasks. The open-loop noRTC result is a separate baseline."
+        },
+        "labels": [
+          "noRTC",
+          "ec=10",
+          "ec=15",
+          "ec=25",
+          "ec=35",
+          "ec=42"
+        ],
+        "values": [
+          38.6,
+          63.6,
+          72.7,
+          59.1,
+          54.5,
+          59.1
+        ]
+      },
+      "findings": [
+        {
+          "title": {
+            "zh": "把意图译成指令",
+            "en": "Decoding intent"
+          },
+          "body": {
+            "zh": "7 名受试者完成 1,381 次试验。72 Hz VR 闪烁配合八通道 1 kHz 脑电，三频带 FBCCA 无需训练。语义桥的可执行关系准确率为 95.0%，物体幻觉率为 0%。",
+            "en": "Seven participants completed 1,381 trials with 72 Hz VR flicker and eight-channel 1 kHz EEG. Three-band FBCCA needs no training. The semantic bridge reaches 95.0% executable relation accuracy with 0% object hallucination."
+          }
+        },
+        {
+          "title": {
+            "zh": "让进度留在画面里",
+            "en": "Making progress visible"
+          },
+          "body": {
+            "zh": "微波炉绿灯、水滴与水槽篮轮廓让状态可见。v4 结合 P0 轨迹收束、四视角分层提示采样（35/30/20/15%）、tail_trim 与训练式 RTC。VLM 学习率设为 0.1×，22k 步内未观察到遗忘。",
+            "en": "A persistent green LED, droplets and a contoured sink basket expose state. v4 combines P0 trajectory funneling, four-view prompt sampling (35/30/20/15%), tail_trim and trained RTC. A 0.1× VLM learning rate preserves prior skills over 22k steps."
+          }
+        },
+        {
+          "title": {
+            "zh": "双向校验意图和动作",
+            "en": "Checking intent against action"
+          },
+          "body": {
+            "zh": "方案 A 冻结 VLA。动作空间意图散度 D₁ 将共享前缀与冲突指令对分开，差距 ≥84.7×。个体校准把低信噪比下的错误先验误执行率从 100% 降至 0.56%。K=1 的预测运动量可零额外推理检测停滞。",
+            "en": "Plan A keeps the VLA frozen. Intent divergence D₁ separates shared-prefix and conflicting pairs by ≥84.7×. Per-person calibration reduces wrong-prior execution from 100% to 0.56% at low SNR. Predicted motion at K=1 flags stalls with no extra inference."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "title": {
+            "zh": "解码与长程操作",
+            "en": "Decoding and long-horizon tasks"
+          },
+          "headers": [
+            {
+              "zh": "测试",
+              "en": "Test"
+            },
+            {
+              "zh": "条件",
+              "en": "Condition"
+            },
+            {
+              "zh": "结果",
+              "en": "Result"
+            }
+          ],
+          "rows": [
+            [
+              "FBCCA",
+              "0.40 s / 0.60–0.80 s",
+              "89.7%–90.0% / 93.1%–93.3%"
+            ],
+            [
+              {
+                "zh": "动态早停",
+                "en": "Dynamic early stop"
+              },
+              "0.412–0.497 s",
+              "65.9–70.1 bits/min"
+            ],
+            [
+              {
+                "zh": "全部 16 项任务",
+                "en": "All 16 tasks"
+              },
+              "v3 → v4",
+              "50.0% → 61.0% (47/77)"
+            ],
+            [
+              {
+                "zh": "关节限位裁剪",
+                "en": "Joint-limit clipping"
+              },
+              "v4 → v5",
+              "37/95 → 0/95 (−100%)"
+            ],
+            [
+              "counterfactual_12",
+              {
+                "zh": "总体 / 六种食物直接放置",
+                "en": "Overall / direct placement, six foods"
+              },
+              "80.0% / 100% (30/30)"
+            ],
+            [
+              {
+                "zh": "长程 A/B",
+                "en": "Long-horizon A/B"
+              },
+              {
+                "zh": "规划器升级",
+                "en": "Planner upgrade"
+              },
+              "24.0% → 52.0% (2.17×)"
+            ],
+            [
+              "D09 · v5",
+              {
+                "zh": "首次单句五阶段完成",
+                "en": "First five stages in one sentence"
+              },
+              "127.6 s"
+            ]
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": {
+            "zh": "项目代码",
+            "en": "Source code"
+          },
+          "url": "https://github.com/MR-Chou-SH/BCI_Intelligent_Robot"
+        },
+        {
+          "label": {
+            "zh": "SSVEP 发布版",
+            "en": "SSVEP release"
+          },
+          "url": "https://github.com/MR-Chou-SH/BCI_Intelligent_Robot/releases/tag/ssvep-20261211-v1"
+        },
+        {
+          "label": {
+            "zh": "策略权重",
+            "en": "Policy weights"
+          },
+          "url": "https://huggingface.co/qjybit/pi05-kitchen-bci-v4"
+        },
+        {
+          "label": {
+            "zh": "训练数据",
+            "en": "Training data"
+          },
+          "url": "https://huggingface.co/datasets/qjybit/kitchen-bci-v4"
+        }
+      ],
+      "upcomingSlots": [
+        {
+          "zh": "D09 五阶段完整回放",
+          "en": "Full five-stage D09 replay"
+        }
+      ]
+    },
+    {
+      "id": "box_folding",
+      "name": {
+        "zh": "真机双臂折盒",
+        "en": "Bimanual box folding"
+      },
+      "status": "active",
+      "tags": [
+        "vla",
+        "real-robot",
+        "estimation"
+      ],
+      "description": {
+        "zh": "让双臂在开放环境中折盒",
+        "en": "Folding cardboard in open spaces"
+      },
+      "summary": {
+        "zh": "双臂 14-DoF 真机平台以 45 Hz 运行，头部和双腕提供三路 RGB 画面。π0.5 以关节增量控制双臂，配合训练式 RTC 与 TailTrim，连续折叠易变形的纸板。",
+        "en": "A bimanual 14-DoF robot platform runs at 45 Hz with three RGB views. A π0.5 joint-delta policy with trained RTC and TailTrim folds deformable cardboard through a long sequence of coordinated motions."
+      },
+      "cover": {
+        "video": "dual_arm_folding_3view_4x",
+        "zoom": 1.31,
+        "x": 0,
+        "y": 50
+      },
+      "metrics": [
+        {
+          "value": "85%",
+          "label": {
+            "zh": "真机成功率",
+            "en": "Real-world success"
+          }
+        },
+        {
+          "value": "90 s",
+          "label": {
+            "zh": "平均单盒耗时",
+            "en": "Time per box"
+          }
+        },
+        {
+          "value": "2,348",
+          "label": {
+            "zh": "独立示范轨迹",
+            "en": "Unique episodes"
+          }
+        },
+        {
+          "value": "177.2 ms",
+          "label": {
+            "zh": "边缘往返 P50",
+            "en": "Edge round trip P50"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "id": "dual_arm_folding_3view_4x",
+          "src": "media/box_folding/dual_arm_folding_3view_4x.mp4",
+          "poster": "media/box_folding/posters/dual_arm_folding_3view_4x.jpg",
+          "title": {
+            "zh": "三机位同步折盒",
+            "en": "Three-view folding"
+          },
+          "caption": {
+            "zh": "头部、左腕与右腕同步记录双臂折叠飞机盒的过程，4× 速播放。",
+            "en": "Head, left wrist and right wrist views of a mailer box being folded, synchronized at 4× speed."
+          }
+        },
+        {
+          "id": "recap_value_advantage",
+          "src": "media/box_folding/recap_value_advantage.mp4",
+          "poster": "media/box_folding/posters/recap_value_advantage.jpg",
+          "title": {
+            "zh": "RECAP 价值诊断",
+            "en": "RECAP diagnostics"
+          },
+          "caption": {
+            "zh": "真机 HIL-DAgger 与 RECAP 回放，同步显示价值 V、回报 G 与优势 A50。",
+            "en": "Real-robot HIL-DAgger and RECAP replay with live value V, return G and advantage A50."
+          }
+        },
+        {
+          "id": "ffs_head_open_spectator",
+          "src": "media/box_folding/ffs_head_open_spectator.mp4",
+          "poster": "media/box_folding/posters/ffs_head_open_spectator.jpg",
+          "title": {
+            "zh": "头部视角实时抠图",
+            "en": "Live head-view matting"
+          },
+          "caption": {
+            "zh": "Fast-FoundationStereo 在开放场景中实时移除围观者背景。",
+            "en": "Fast-FoundationStereo removes bystanders from the head view in real time."
+          }
+        },
+        {
+          "id": "ffs_wrist_v1_vs_v2",
+          "src": "media/box_folding/ffs_wrist_v1_vs_v2.mp4",
+          "poster": "media/box_folding/posters/ffs_wrist_v1_vs_v2.jpg",
+          "title": {
+            "zh": "腕部抠图对比",
+            "en": "Wrist matting V1 vs V2"
+          },
+          "caption": {
+            "zh": "对比两个版本对纸板边缘和夹爪前景的保留效果。",
+            "en": "Compare cardboard edges and foreground gripper retention across both versions."
+          }
+        }
+      ],
+      "figures": [
+        {
+          "id": "four_datasets_overview",
+          "src": "media/box_folding/four_datasets_overview.jpg",
+          "title": {
+            "zh": "四组数据概览",
+            "en": "Four datasets"
+          },
+          "caption": {
+            "zh": "实验室基线、开放复杂场景、展会多盒循环与桌面起始补料。",
+            "en": "Lab Baseline, Open Complex, Exhibition Multi-Box and Tabletop-Start Refill."
+          }
+        },
+        {
+          "id": "fast_cycle_storyboard",
+          "src": "media/box_folding/fast_cycle_storyboard.jpg",
+          "title": {
+            "zh": "64.1 s 快速循环",
+            "en": "64.1 s fast cycle"
+          },
+          "caption": {
+            "zh": "4×4 时间戳分镜记录桌面起始、折叠、入盘和料架补料。",
+            "en": "A 4×4 timestamped storyboard follows tabletop start, folding, tray placement and rack refill."
+          }
+        },
+        {
+          "id": "ffs_3view_monitor",
+          "src": "media/box_folding/ffs_3view_monitor.jpg",
+          "title": {
+            "zh": "三视角抠图监视器",
+            "en": "Three-view matting monitor"
+          },
+          "caption": {
+            "zh": "从原图、深度与掩码到 224×224 中性灰策略输入。",
+            "en": "From raw frames, depth and masks to 224×224 neutral-gray policy inputs."
+          }
+        },
+        {
+          "id": "ffs_30k_training",
+          "src": "media/box_folding/ffs_30k_training.png",
+          "title": {
+            "zh": "中性灰策略收敛",
+            "en": "Neutral-gray convergence"
+          },
+          "caption": {
+            "zh": "三视角策略训练 30k 步，损失由 0.1289 降至 0.0052。",
+            "en": "Three-view training over 30k steps brings loss from 0.1289 to 0.0052."
+          }
+        },
+        {
+          "id": "four_mix_training_speedup",
+          "src": "media/box_folding/four_mix_training_speedup.png",
+          "title": {
+            "zh": "混合训练加速",
+            "en": "Mixed-data training"
+          },
+          "caption": {
+            "zh": "2,348 条轨迹生成 14.58M 个加权锚点，吞吐提升约 1.8×。",
+            "en": "2,348 episodes yield 14.58M weighted anchors with about 1.8× throughput."
+          }
+        },
+        {
+          "id": "recap_training_curves",
+          "src": "media/box_folding/recap_training_curves.png",
+          "title": {
+            "zh": "策略与价值收敛",
+            "en": "Policy and value convergence"
+          },
+          "caption": {
+            "zh": "RECAP 策略与 EvoRL 价值模型训练，验证集 MAE 为 0.0346。",
+            "en": "RECAP policy and EvoRL value training reach 0.0346 validation MAE."
+          }
+        },
+        {
+          "id": "recap_overview",
+          "src": "media/box_folding/recap_overview.png",
+          "title": {
+            "zh": "价值与优势轨迹",
+            "en": "Value and advantage"
+          },
+          "caption": {
+            "zh": "对照成功与失败轨迹中的价值及 A50 优势。",
+            "en": "Compare value trajectories and A50 advantage in successful and failed rollouts."
+          }
+        },
+        {
+          "id": "right_tray_stacked",
+          "src": "media/box_folding/right_tray_stacked.png",
+          "title": {
+            "zh": "右侧托盘 · 已入盒",
+            "en": "Right tray · Loaded"
+          },
+          "caption": {
+            "zh": "检查两只已折纸盒的堆放状态。",
+            "en": "Inspect two stacked folded boxes."
+          }
+        },
+        {
+          "id": "right_tray_empty",
+          "src": "media/box_folding/right_tray_empty.png",
+          "title": {
+            "zh": "右侧托盘 · 空盘",
+            "en": "Right tray · Empty"
+          },
+          "caption": {
+            "zh": "空盘状态作为收集结果的视觉对照。",
+            "en": "The empty collection tray provides a visual reference."
+          }
+        }
+      ],
+      "findings": [
+        {
+          "title": {
+            "zh": "从桌面到开放场景",
+            "en": "From the bench to open spaces"
+          },
+          "body": {
+            "zh": "四组数据共 57.03 h、9.24M 帧，裁剪加权后得到 14.58M 个锚点。非白色复杂场景占 65.9%，快节奏轨迹占比超过 94%。",
+            "en": "Four datasets span 57.03 h and 9.24M frames, yielding 14.58M trimmed and weighted anchors. Complex non-white scenes account for 65.9% and fast pacing exceeds 94%."
+          }
+        },
+        {
+          "title": {
+            "zh": "抠除背景，保留纸板",
+            "en": "Isolating the cardboard"
+          },
+          "body": {
+            "zh": "Fast-FoundationStereo 将三路背景实时替换成中性灰，去除围观者。腕部实时输入和训练输入的差异约为 2/255。",
+            "en": "Fast-FoundationStereo replaces the background in all three views with neutral gray, removing bystanders. Live wrist inputs differ from training inputs by about 2/255."
+          }
+        },
+        {
+          "title": {
+            "zh": "边缘端 Jetson AGX Orin BF16 推理引擎",
+            "en": "Edge BF16 Inference Engine (Jetson AGX Orin)"
+          },
+          "body": {
+            "zh": "在 45 Hz 控制下，模型用时 170.7 ms，共享内存通信耗时 4.3 ms。134/134 次固定前缀检查通过，最大绝对误差 1.23e-7，交接违规为 0。",
+            "en": "At 45 Hz control, the model takes 170.7 ms and shared-memory IPC takes 4.3 ms. All 134/134 pinned-prefix checks pass with max_abs = 1.23e-7 and zero handover violations."
+          }
+        }
+      ],
+      "tables": [
+        {
+          "title": {
+            "zh": "真机与价值模型",
+            "en": "Robot and value model"
+          },
+          "headers": [
+            {
+              "zh": "指标",
+              "en": "Metric"
+            },
+            {
+              "zh": "条件",
+              "en": "Condition"
+            },
+            {
+              "zh": "结果",
+              "en": "Result"
+            }
+          ],
+          "rows": [
+            [
+              {
+                "zh": "真机成功率",
+                "en": "Robot success"
+              },
+              {
+                "zh": "50 次试验",
+                "en": "50 trials"
+              },
+              "85%"
+            ],
+            [
+              {
+                "zh": "单盒时间",
+                "en": "Time per box"
+              },
+              {
+                "zh": "策略 / 人工 VR 遥操作",
+                "en": "Policy / human VR teleoperation"
+              },
+              "90 s / 81.7 s"
+            ],
+            [
+              {
+                "zh": "训练吞吐",
+                "en": "Training throughput"
+              },
+              {
+                "zh": "约 1.8× 加速",
+                "en": "About 1.8× faster"
+              },
+              "5.1–5.7 → 2.9–3.2 s/it"
+            ],
+            [
+              "EvoRL · MAE",
+              {
+                "zh": "留出集",
+                "en": "Held out"
+              },
+              "0.0346"
+            ],
+            [
+              "EvoRL · MAE",
+              {
+                "zh": "专家 / DAgger 成功 / 失败",
+                "en": "Expert / DAgger success / failure"
+              },
+              "0.0307 / 0.0324 / 0.3650"
+            ]
+          ]
+        }
+      ],
+      "links": [],
+      "upcomingSlots": [
+        {
+          "zh": "更多开放场景测试",
+          "en": "Further open-scene trials"
+        }
+      ]
+    }
+  ],
+  "repos": [
+    {
+      "name": "Generalized-Kalman-Filtering-for-Robotics",
+      "language": "MATLAB",
+      "stars": 0,
+      "updated": "2026-12-01",
+      "description": {
+        "zh": "广义卡尔曼滤波与多核相关熵方法的九组实现和数据，涵盖 IMU 标定、姿态与足端估计、外骨骼扰动观测和 Go2 四足状态估计。",
+        "en": "Nine modular implementations and datasets for Generalized Kalman Filtering for Robotics: A Multi-Kernel Correntropy Approach, covering IMU calibration, orientation, foot estimation, exoskeleton DOB and Go2 state estimation."
+      }
+    },
+    {
+      "name": "All-Kalman-Filters-for-Quadruped-Robots",
+      "language": "MATLAB",
+      "stars": 6,
+      "updated": "2025-04-10",
+      "description": {
+        "zh": "在 Gazebo 四足机器人定位仿真中统一评测 KF、ESKF 和 IEKF。",
+        "en": "A unified Gazebo benchmark of KF, ESKF and IEKF for quadruped localization."
+      }
+    },
+    {
+      "name": "MKCIKF-Matlab",
+      "language": "MATLAB",
+      "stars": 1,
+      "updated": "2026-04-05",
+      "description": {
+        "zh": "多核相关熵不变扩展卡尔曼滤波。在重尾噪声下，较 IKF 的双足和四足精度分别提高 38.1% 和 18.3%。",
+        "en": "A multikernel correntropy invariant extended Kalman filter improves accuracy over IKF by 38.1% on bipeds and 18.3% on quadrupeds under heavy-tailed noise."
+      }
+    },
+    {
+      "name": "VINS-mobile-Android",
+      "language": {
+        "zh": "移动端 / SLAM",
+        "en": "Mobile / SLAM"
+      },
+      "stars": 3,
+      "updated": "2025-06-05",
+      "description": {
+        "zh": "面向安卓手机的单目视觉惯性导航系统（VINS）。",
+        "en": "A monocular visual-inertial navigation system (VINS) for Android smartphones."
+      }
+    },
+    {
+      "name": "maniskill_myws",
+      "language": "Python",
+      "stars": 1,
+      "updated": "2026-11-10",
+      "description": {
+        "zh": "自定义 ManiSkill 操作任务与 OpenPI（π0 / π0.5）策略训练和推理环境。",
+        "en": "Custom ManiSkill manipulation tasks and an OpenPI (π0 / π0.5) training and inference workspace."
+      }
+    },
+    {
+      "name": "IEKF-Matlab",
+      "language": "MATLAB",
+      "stars": 1,
+      "updated": "2025-03-10",
+      "description": {
+        "zh": "李群上右不变与左不变扩展卡尔曼滤波器的参考示例。",
+        "en": "Reference examples of right- and left-invariant extended Kalman filters on Lie groups."
+      }
+    },
+    {
+      "name": "Cassie-IEKF",
+      "language": "MATLAB",
+      "stars": 1,
+      "updated": "2025-02-25",
+      "description": {
+        "zh": "用于 Cassie 双足机器人的接触辅助不变扩展卡尔曼滤波器，含 MATLAB/Simulink 实现和步行仿真数据。",
+        "en": "A contact-aided invariant extended Kalman filter in MATLAB/Simulink with a walking simulation dataset for the Cassie biped."
+      }
+    },
+    {
+      "name": "Camera-and-hand-eye-calibrationn",
+      "language": "Python",
+      "stars": 1,
+      "updated": "2025-05-25",
+      "description": {
+        "zh": "眼在手上相机与手眼矩阵标定工具，提供正运动学函数及示例数据。",
+        "en": "Eye-in-hand camera and hand–eye matrix calibration with forward kinematics and sample data."
+      }
+    },
+    {
+      "name": "DMKCIEKF-OE",
+      "language": "MATLAB",
+      "stars": 0,
+      "updated": "2026-01-08",
+      "description": {
+        "zh": "多核最大相关熵与不变姿态估计的算法实现。",
+        "en": "Implementations of multi-kernel maximum correntropy and invariant orientation estimation."
+      }
+    },
+    {
+      "name": "bundle-adjustment",
+      "language": "MATLAB",
+      "stars": 0,
+      "updated": "2025-03-19",
+      "description": {
+        "zh": "使用 lsqnonlin 实现非线性光束法平差。",
+        "en": "Nonlinear bundle adjustment with lsqnonlin."
+      }
+    }
+  ],
+  "roadmap": {
+    "title": {
+      "zh": "即将上线",
+      "en": "Coming soon"
+    },
+    "caption": {
+      "zh": "下一批实验影像",
+      "en": "Upcoming recordings"
+    },
+    "workflow": {
+      "title": {
+        "zh": "动态更新工作流",
+        "en": "Dynamic Update Workflow"
+      },
+      "description": {
+        "zh": "用媒体导入参数替换 ...，或直接编辑 data/demos.json。运行 --validate，检查并提交更改后再推送。",
+        "en": "Replace ... with import options or edit data/demos.json directly. Run --validate, review and commit your changes, then push."
+      },
+      "commands": [
+        "python3 scripts/add_demo_media.py ...",
+        "git push"
+      ]
+    }
+  }
+}
